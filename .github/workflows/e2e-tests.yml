@@ -138,6 +138,7 @@ jobs:
         uses: sigstore/scaffolding/actions/setup@main
         with:
           version: ${{ env.SCAFFOLDING_RELEASE_VERSION }}
+          k8s-version: v1.33.x
 
       - name: enable vault transit
         run: vault secrets enable transit
@@ -174,6 +175,7 @@ jobs:
       uses: sigstore/scaffolding/actions/setup@main
       with:
         version: ${{ env.SCAFFOLDING_RELEASE_VERSION }}
+        k8s-version: v1.33.x
 
     - name: Setup local insecure registry
       run: |
@@ -241,6 +243,20 @@ jobs:
           -p $INSECURE_OCI_REGISTRY_PORT:$INSECURE_OCI_REGISTRY_PORT \
           ghcr.io/project-zot/zot-minimal-linux-amd64:$ZOT_VERSION
         sudo echo "127.0.0.1 $INSECURE_OCI_REGISTRY_NAME" | sudo tee -a /etc/hosts
+        status=""
+        for attempt in $(seq 1 30); do
+          status=$(curl --insecure --connect-timeout 1 --max-time 2 \
+            --silent --output /dev/null --write-out '%{http_code}' \
+            "https://${INSECURE_OCI_REGISTRY_NAME}:${INSECURE_OCI_REGISTRY_PORT}/v2/" || true)
+          if [ "$status" = "200" ] || [ "$status" = "401" ]; then
+            echo "OCI registry is ready (HTTP ${status})"
+            exit 0
+          fi
+          sleep 1
+        done
+        docker logs "$INSECURE_OCI_REGISTRY_NAME" || true
+        echo "OCI registry did not become ready (last HTTP status: ${status})"
+        exit 1
       env:
         ZOT_VERSION: v2.0.0-rc6
         # https://github.com/google/go-containerregistry/pull/125 allows insecure registry for
