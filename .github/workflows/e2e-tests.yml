@@ -258,7 +258,7 @@ jobs:
         echo "OCI registry did not become ready (last HTTP status: ${status})"
         exit 1
       env:
-        ZOT_VERSION: v2.0.0-rc6
+        ZOT_VERSION: v2.1.22
         # https://github.com/google/go-containerregistry/pull/125 allows insecure registry for
         # '*.local' hostnames.
         INSECURE_OCI_REGISTRY_NAME: insecure-oci-registry.notlocal
