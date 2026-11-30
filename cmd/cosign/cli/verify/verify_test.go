@@ -278,8 +278,9 @@ func TestLoadCertsKeylessVerification(t *testing.T) {
 		wantErr          bool
 	}{
 		{
-			name:    "default fulcio",
-			wantErr: false,
+			name:             "configured Fulcio root",
+			sigstoreRootFile: rootsFile,
+			wantErr:          false,
 		},
 		{
 			name:             "non-existent SIGSTORE_ROOT_FILE",
@@ -327,11 +328,7 @@ func TestLoadCertsKeylessVerification(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if tt.sigstoreRootFile != "" {
-				os.Setenv("SIGSTORE_ROOT_FILE", tt.sigstoreRootFile)
-			} else {
-				t.Setenv("SIGSTORE_ROOT_FILE", "")
-			}
+			t.Setenv("SIGSTORE_ROOT_FILE", tt.sigstoreRootFile)
 			fulcioroots.ReInit()
 			if tt.co == nil {
 				tt.co = &cosign.CheckOpts{}
