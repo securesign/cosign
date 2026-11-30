@@ -109,6 +109,7 @@ jobs:
         env:
           PROJECT_ID: honk-fake-project
           RUNTIME_IMAGE: gcr.io/distroless/static-debian13:nonroot
+          GOTOOLCHAIN: go1.27.3
 
       - name: check binaries
         run: |
