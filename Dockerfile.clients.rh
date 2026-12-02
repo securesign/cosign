@@ -1,5 +1,5 @@
 # cosign
-FROM quay.io/securesign/cosign-cli-stack@sha256:6ca7e704809bb7d85b0229f6eb951ab450a1c98e6bf594098708fcc9b32f8a71 AS cosign
+FROM quay.io/securesign/cosign-cli-stack@sha256:721e6cda61f1074183b8a8b559e3b7d7d3d89e6793494fff577d847e072573ad AS cosign
 
 # gitsign
 FROM quay.io/securesign/gitsign-cli-stack@sha256:e28be570868549b75939c884c523c73f0ae26d74276e2a948d9965c77d0fd3cb AS gitsign
@@ -19,7 +19,7 @@ FROM quay.io/securesign/trillian-cli-stack@sha256:90cb9f5bd948a260d96b51b827d8f5
 # tuftool
 FROM quay.io/securesign/tuftool-cli-stack@sha256:ad96bb401fb659cd92b2d947547badca5de77eefcf85a30222b27eb35358b5f6 AS tuftool
 
-FROM registry.redhat.io/ubi9/httpd-24:9.9-1795335302@sha256:306e2514eaaf78ab6cb4b25c181d3b6ca732cc7d1938a41119ff78c63ffa5123
+FROM registry.redhat.io/ubi9/httpd-24:9.9-1796059476@sha256:13bc5bee6968a1d9300a10e4a6d925a9cf15f80831053dd25ade8755105cdede
 ENV APP_ROOT=/opt/app-root
 WORKDIR $APP_ROOT/src/
 
