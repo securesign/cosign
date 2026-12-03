@@ -11,7 +11,7 @@ FROM quay.io/securesign/rekor-cli-stack@sha256:6d423e27a69a99b6ebc2fb22b17afcfc0
 FROM quay.io/securesign/fetch-tsa-certs-cli-stack@sha256:116ee019fc536e084a57dbae012d85a8e85843345251afc4765cb14011ff1739 AS fetch-tsa-certs
 
 # ec
-FROM registry.redhat.io/rhtas/ec-rhel9:0.9-1795347151@sha256:088d1395b92878a4bd9bdbca2c7ba4d3bbcad66b23ab092f6abffc0d02064fe8 AS ec
+FROM registry.redhat.io/rhtas/ec-rhel9:0.9-1796250977@sha256:133d768cdcafce07e620e07316c5553123daaa19de35c8609cb560422814fe84 AS ec
 
 # trillian-createtree and trillian-updatetree
 FROM quay.io/securesign/trillian-cli-stack@sha256:90cb9f5bd948a260d96b51b827d8f5339d0edd2db1dc0e51d01f2bbc83f226bf AS trillian
@@ -19,7 +19,7 @@ FROM quay.io/securesign/trillian-cli-stack@sha256:90cb9f5bd948a260d96b51b827d8f5
 # tuftool
 FROM quay.io/securesign/tuftool-cli-stack@sha256:ad96bb401fb659cd92b2d947547badca5de77eefcf85a30222b27eb35358b5f6 AS tuftool
 
-FROM registry.redhat.io/ubi9/httpd-24:9.9-1796059476@sha256:13bc5bee6968a1d9300a10e4a6d925a9cf15f80831053dd25ade8755105cdede
+FROM registry.redhat.io/ubi9/httpd-24:9.9-1796261232@sha256:f101418a8f817df2359b7a63076fb9dadf43f334ec7ffdc838d5e0a440544703
 ENV APP_ROOT=/opt/app-root
 WORKDIR $APP_ROOT/src/
 
