@@ -1,5 +1,5 @@
 # cosign
-FROM quay.io/securesign/cosign-cli-stack@sha256:528cc5e93d0e97bb3a3be47bd85e7fa25e1639831daed002d38f3182c5e030c0 AS cosign
+FROM quay.io/securesign/cosign-cli-stack@sha256:863b8fdbf8978500a3ce10fbc7787c611912fa3a215fb3a82d9682a1303bd6ee AS cosign
 
 # gitsign
 FROM quay.io/securesign/gitsign-cli-stack@sha256:e28be570868549b75939c884c523c73f0ae26d74276e2a948d9965c77d0fd3cb AS gitsign
