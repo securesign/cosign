@@ -1,23 +1,23 @@
 # cosign
-FROM quay.io/securesign/cosign-cli-stack@sha256:528cc5e93d0e97bb3a3be47bd85e7fa25e1639831daed002d38f3182c5e030c0 AS cosign
+FROM quay.io/securesign/cosign-cli-stack@sha256:863b8fdbf8978500a3ce10fbc7787c611912fa3a215fb3a82d9682a1303bd6ee AS cosign
 
 # gitsign
-FROM quay.io/securesign/gitsign-cli-stack@sha256:e28be570868549b75939c884c523c73f0ae26d74276e2a948d9965c77d0fd3cb AS gitsign
+FROM quay.io/securesign/gitsign-cli-stack@sha256:5a25ff6af8f0863ee887e488b49a0fb936be589a2aec33728cc0a557b18504d3 AS gitsign
 
 # rekor-cli
-FROM quay.io/securesign/rekor-cli-stack@sha256:6d423e27a69a99b6ebc2fb22b17afcfc07bb29f51f17cb2a0ec4f2848c55f9da AS rekor
+FROM quay.io/securesign/rekor-cli-stack@sha256:358a583b3cc7b2fb6edfe7be33f8a7f08d06e926fee9c274aa5563f81b815f0e AS rekor
 
 # fetch-tsa-certs
-FROM quay.io/securesign/fetch-tsa-certs-cli-stack@sha256:116ee019fc536e084a57dbae012d85a8e85843345251afc4765cb14011ff1739 AS fetch-tsa-certs
+FROM quay.io/securesign/fetch-tsa-certs-cli-stack@sha256:f34dcc00d41f8a2f4192eee2c050a5e8ce3995b9c3c88ea4133b9e72b7657e6d AS fetch-tsa-certs
 
 # ec
 FROM registry.redhat.io/rhtas/ec-rhel9:0.9-1796250977@sha256:133d768cdcafce07e620e07316c5553123daaa19de35c8609cb560422814fe84 AS ec
 
 # trillian-createtree and trillian-updatetree
-FROM quay.io/securesign/trillian-cli-stack@sha256:90cb9f5bd948a260d96b51b827d8f5339d0edd2db1dc0e51d01f2bbc83f226bf AS trillian
+FROM quay.io/securesign/trillian-cli-stack@sha256:23e47f8e6e38aac93841d0ecd47ba94d32b92cdfe07c2e3c2882e76cab08b873 AS trillian
 
 # tuftool
-FROM quay.io/securesign/tuftool-cli-stack@sha256:ad96bb401fb659cd92b2d947547badca5de77eefcf85a30222b27eb35358b5f6 AS tuftool
+FROM quay.io/securesign/tuftool-cli-stack@sha256:d6792239b336d6a27b8370b38dbdf9c07d775255bc213867a682dea46e014ef8 AS tuftool
 
 FROM registry.redhat.io/ubi9/httpd-24:9.9-1796261232@sha256:f101418a8f817df2359b7a63076fb9dadf43f334ec7ffdc838d5e0a440544703
 ENV APP_ROOT=/opt/app-root
