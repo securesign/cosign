@@ -37,6 +37,7 @@ import (
 	irekor "github.com/sigstore/cosign/v3/internal/pkg/cosign/rekor"
 	"github.com/sigstore/cosign/v3/internal/pkg/cosign/tsa"
 	"github.com/sigstore/cosign/v3/internal/pkg/cosign/tsa/client"
+	itracing "github.com/sigstore/cosign/v3/internal/tracing"
 	"github.com/sigstore/cosign/v3/internal/ui"
 	"github.com/sigstore/cosign/v3/pkg/cosign"
 	cremote "github.com/sigstore/cosign/v3/pkg/cosign/remote"
@@ -65,6 +66,12 @@ func GetAttachedImageRef(ref name.Reference, attachment string, opts ...ociremot
 
 // nolint
 func SignCmd(ctx context.Context, ro *options.RootOptions, ko options.KeyOpts, signOpts options.SignOptions, imgs []string) error {
+	// RHTAS Tracing - DO NOT REMOVE
+	// ========================================
+	ctx, endTracingSpan := itracing.StartRootSpan(ctx, "sign")
+	defer endTracingSpan()
+	// ========================================
+
 	if options.NOf(ko.KeyRef, ko.Sk) > 1 {
 		return &options.KeyParseError{}
 	}

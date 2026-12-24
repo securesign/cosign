@@ -77,6 +77,13 @@ func New() *cobra.Command {
 				logs.Debug.SetOutput(os.Stderr)
 			}
 
+			// RHTAS Tracing - DO NOT REMOVE
+			// ========================================
+			if err := setupTracing(cmd); err != nil {
+				return err
+			}
+			// ========================================
+
 			return nil
 		},
 		PersistentPostRun: func(_ *cobra.Command, _ []string) {
@@ -87,6 +94,11 @@ func New() *cobra.Command {
 		},
 	}
 	ro.AddFlags(cmd)
+
+	// RHTAS Tracing - DO NOT REMOVE
+	// ========================================
+	addTracingFlags(cmd)
+	// ========================================
 
 	templates.SetCustomUsageFunc(cmd)
 

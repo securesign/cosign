@@ -32,6 +32,7 @@ import (
 	"github.com/sigstore/cosign/v3/cmd/cosign/cli/options"
 	"github.com/sigstore/cosign/v3/cmd/cosign/cli/signcommon"
 	internal "github.com/sigstore/cosign/v3/internal/pkg/cosign"
+	itracing "github.com/sigstore/cosign/v3/internal/tracing"
 	"github.com/sigstore/cosign/v3/internal/ui"
 	"github.com/sigstore/cosign/v3/pkg/cosign"
 	cbundle "github.com/sigstore/cosign/v3/pkg/cosign/bundle"
@@ -59,6 +60,12 @@ func getPayload(ctx context.Context, payloadPath string, hashFunction crypto.Has
 
 // nolint
 func SignBlobCmd(ctx context.Context, ro *options.RootOptions, ko options.KeyOpts, payloadPath, certPath, certChainPath string, b64 bool, outputSignature string, outputCertificate string, tlogUpload bool) ([]byte, error) {
+	// RHTAS Tracing - DO NOT REMOVE
+	// ========================================
+	ctx, endTracingSpan := itracing.StartRootSpan(ctx, "sign-blob")
+	defer endTracingSpan()
+	// ========================================
+
 	var payload internal.HashReader
 
 	ctx, cancel := context.WithTimeout(ctx, ro.Timeout)
