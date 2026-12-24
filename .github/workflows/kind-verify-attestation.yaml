@@ -17,6 +17,17 @@ name: Test attest / verify-attestation
 on:
   pull_request:
     branches: [ 'main', 'release-*' ]
+    paths-ignore:
+      - 'Dockerfile.clients.rh'
+      - 'Dockerfile.cli-stack.rh'
+      - 'Dockerfile.cosign.rh'
+      - 'Dockerfile.conforma-cli-stack.rh'
+      - '**.md'
+      - 'doc/**'
+      - '**.txt'
+      - 'images/**'
+      - 'LICENSE'
+      - 'specs/**'
   workflow_dispatch:
 
 defaults:
@@ -33,10 +44,10 @@ jobs:
     strategy:
       matrix:
         k8s-version:
-        - v1.30.x
         - v1.31.x
         - v1.32.x
         - v1.33.x
+        - v1.34.x
         tuf-root:
         - remote
         - air-gap
@@ -46,7 +57,7 @@ jobs:
 
     env:
       KO_DOCKER_REPO: "registry.local:5000/policy-controller"
-      SCAFFOLDING_RELEASE_VERSION: "v0.7.24"
+      SCAFFOLDING_RELEASE_VERSION: "v0.7.25"
       GO111MODULE: on
       GOFLAGS: -ldflags=-s -ldflags=-w
       KOCACHE: ~/ko
@@ -58,7 +69,7 @@ jobs:
         persist-credentials: false
 
     - name: Extract version of Go to use
-      run: echo "GOVERSION=$(awk -F'[:@]' '/FROM golang/{print $2; exit}' Dockerfile)" >> $GITHUB_ENV
+      run: echo "GOVERSION=$(awk '/^go /{print $2}' go.mod)" >> $GITHUB_ENV
 
     - uses: actions/setup-go@4b73464bb391d4059bd26b0524d20df3927bd417 # v6.3.0
       with:
