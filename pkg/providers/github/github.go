@@ -24,6 +24,7 @@ import (
 	"strings"
 	"time"
 
+	itracing "github.com/sigstore/cosign/v3/internal/tracing"
 	"github.com/sigstore/cosign/v3/pkg/cosign/env"
 	"github.com/sigstore/cosign/v3/pkg/providers"
 )
@@ -79,7 +80,13 @@ func (ga *githubActions) Provide(ctx context.Context, audience string) (string, 
 			// DefaultClient will fail because it will just use HTTP2 again.
 			// I don't know why go doesn't do this for us.
 			if strings.Contains(err.Error(), "HTTP_1_1_REQUIRED") {
-				http1transport := http.DefaultTransport.(*http.Transport).Clone()
+				// RHTAS Tracing - DO NOT REMOVE
+				// ========================================
+				// While tracing is enabled http.DefaultTransport is wrapped in a
+				// RoundTripper, so use the recorded *http.Transport instead of
+				// type-asserting http.DefaultTransport, which would panic.
+				http1transport := itracing.DefaultHTTPTransport.Clone()
+				// ========================================
 				http1transport.ForceAttemptHTTP2 = false
 
 				client = &http.Client{

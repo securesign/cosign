@@ -22,7 +22,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"net/http"
 	"os"
 
 	ecr "github.com/awslabs/amazon-ecr-credential-helper/ecr-login"
@@ -33,6 +32,7 @@ import (
 	"github.com/google/go-containerregistry/pkg/v1/google"
 	"github.com/google/go-containerregistry/pkg/v1/remote"
 	alibabaacr "github.com/mozillazg/docker-credential-acr-helper/pkg/credhelper"
+	itracing "github.com/sigstore/cosign/v3/internal/tracing"
 	ociremote "github.com/sigstore/cosign/v3/pkg/oci/remote"
 	"github.com/spf13/cobra"
 )
@@ -167,7 +167,13 @@ func (o *RegistryOptions) GetRegistryClientOpts(ctx context.Context) []remote.Op
 
 	tlsConfig, err := o.getTLSConfig()
 	if err == nil {
-		tr := http.DefaultTransport.(*http.Transport).Clone()
+		// RHTAS Tracing - DO NOT REMOVE
+		// ========================================
+		// While tracing is enabled http.DefaultTransport is wrapped in a
+		// RoundTripper, so use the recorded *http.Transport instead of
+		// type-asserting http.DefaultTransport, which would panic.
+		tr := itracing.DefaultHTTPTransport.Clone()
+		// ========================================
 		tr.TLSClientConfig = tlsConfig
 		opts = append(opts, remote.WithTransport(tr))
 	}
